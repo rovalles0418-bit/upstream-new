@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --up-bg: #050a12;
+  --up-card: #0a1320;
+  --up-elevated: #0f121d;
+  --up-accent: #4db6ac;
+  --up-accent-soft: rgba(77, 182, 172, 0.22);
+  --up-glow: 0.38;
+  --up-radius: 16px;
+  --up-line: rgba(255, 255, 255, 0.1);
+  --up-muted: rgba(255, 255, 255, 0.52);
+  font-family:
+    system-ui,
+    'Segoe UI',
+    Roboto,
+    Inter,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--up-bg);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+#root[data-fx='on'] {
+  filter: saturate(1.06) contrast(1.02);
+}
+
+.up-app {
+  background: radial-gradient(
+    125% 95% at 50% -40%,
+    color-mix(in oklab, var(--up-accent) 13%, transparent),
+    var(--up-bg) 58%
+  );
+}
+
+.up-card {
+  background: var(--up-card);
+  border: 1px solid color-mix(in oklab, var(--up-accent) 18%, rgba(255, 255, 255, 0.07));
+  border-radius: var(--up-radius);
+  box-shadow:
+    0 0 calc(40px * var(--up-glow)) color-mix(in oklab, var(--up-accent) 26%, transparent),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.up-elevated {
+  background: var(--up-elevated);
+  border-radius: calc(var(--up-radius) - 4px);
+}
+
+.ambient-ribbon {
+  text-shadow: 0 0 22px color-mix(in oklab, var(--up-accent) 28%, transparent);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.up-bottom-nav {
+  /* iOS home indicator breathing room handled inline + env() */
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
